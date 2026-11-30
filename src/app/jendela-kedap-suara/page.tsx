@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   description:
     "Bandingkan jendela aluminium Jepang kedap suara & anti bocor TOSTEM: ATIS, VIEW Plus (kaca ganda 28 mm), dan WE 70 di Studio Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/jendela-kedap-suara",
+    canonical: "https://tostemlitech.com/jendela-kedap-suara/",
   },
   openGraph: {
     title: "Jendela Aluminium Kedap Suara & Anti Bocor TOSTEM",
     description:
       "Bandingkan spesifikasi teknis ATIS, VIEW Plus, dan WE 70. Authorized Dealer TOSTEM Indonesia — PT Litech Alglassindo Jaya.",
-    url: "https://tostemlitech.com/jendela-kedap-suara",
+    url: "https://tostemlitech.com/jendela-kedap-suara/",
     images: [{ url: "/images/series-atis.webp", width: 1200, height: 800 }],
   },
   twitter: {
@@ -43,6 +43,7 @@ export default function JendelaKedapSuaraPage() {
       heroImage="/images/series-atis.webp"
       heroAlt="Jendela aluminium kedap suara TOSTEM ATIS dengan profil ramping"
       defaultInterest="Jendela kedap suara (ATIS / VIEW Plus / WE 70)"
+      includeProductSchema={false}
     >
       <section className="section container lp-spec-section">
         <div className="lp-section-head">
@@ -84,7 +85,7 @@ export default function JendelaKedapSuaraPage() {
                 <p className="lp-note">{series.note}</p>
                 <div className="lp-compare-actions">
                   <WhatsAppLink
-                    className="button dark"
+                    className="button dark wa-btn-card"
                     ctaLocation="jendela_kedap_suara_card"
                     productSeries={series.name}
                     message={`Halo TOSTEM Studio Alam Sutera, saya ingin konsultasi jendela kedap suara seri ${series.name}. Mohon informasi spesifikasi dan estimasi harga. Terima kasih.`}

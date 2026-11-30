@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   description:
     "Eksplorasi 11 tipe sistem interior TOSTEM IN16: Hanging Door tanpa rel bawah, Swing Door 16 mm, Fixed Divider, dan Partition Door di Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/produk/in16",
+    canonical: "https://tostemlitech.com/produk/in16/",
   },
   openGraph: {
     title: "TOSTEM IN16 Series | Pintu & Partisi Interior 16 mm",
     description:
       "Profil minimal 16 mm dengan concealed hardware dan flush glazing channel untuk transisi ruang interior yang halus dan terbuka.",
-    url: "https://tostemlitech.com/produk/in16",
+    url: "https://tostemlitech.com/produk/in16/",
     images: [{ url: "/images/series-in16.webp", width: 1200, height: 800 }],
   },
   twitter: {

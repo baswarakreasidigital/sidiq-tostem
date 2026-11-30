@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description:
     "Eksplorasi 5 tipe jendela TOSTEM WE 40 berprofil ramping 41 mm dan standar JIS 500 Pa untuk perumahan, cluster, dan renovasi di Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/produk/we-40",
+    canonical: "https://tostemlitech.com/produk/we-40/",
   },
   openGraph: {
     title: "TOSTEM WE 40 Series | Jendela Pre-Engineered 41 mm",
     description:
       "Kualitas TOSTEM untuk keseharian dan proyek residensial: profil ramping 41 mm, standar JIS 500 Pa, dan 5 konfigurasi jendela lengkap.",
-    url: "https://tostemlitech.com/produk/we-40",
+    url: "https://tostemlitech.com/produk/we-40/",
     images: [{ url: "/images/series-we40.webp", width: 971, height: 1200 }],
   },
   twitter: {

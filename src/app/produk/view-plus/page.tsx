@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   description:
     "Eksplorasi 18 tipe TOSTEM VIEW (850 Pa) & VIEW Plus kaca ganda 28 mm (1.600 Pa) untuk insulasi suara dan efisiensi energi di Studio Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/produk/view-plus",
+    canonical: "https://tostemlitech.com/produk/view-plus/",
   },
   openGraph: {
     title: "TOSTEM VIEW & VIEW Plus | Jendela Kaca Ganda 28 mm",
     description:
       "Pandangan terbuka dengan pilihan kaca tunggal (VIEW · 850 Pa) dan kaca ganda 28 mm untuk insulasi suara & efisiensi energi (VIEW Plus · 1.600 Pa).",
-    url: "https://tostemlitech.com/produk/view-plus",
+    url: "https://tostemlitech.com/produk/view-plus/",
     images: [{ url: "/images/series-view.webp", width: 1200, height: 800 }],
   },
   twitter: {

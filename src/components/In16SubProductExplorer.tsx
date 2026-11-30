@@ -175,7 +175,7 @@ export default function In16SubProductExplorer() {
 
           <div className="grants-detail-actions">
             <a
-              className="button dark"
+              className="button dark wa-btn-card"
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"

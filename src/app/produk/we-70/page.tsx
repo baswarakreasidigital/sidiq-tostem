@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   description:
     "Eksplorasi 26 tipe TOSTEM WE 70: Sliding, Casement, Louver, Airflow Door, hingga Folding Door berstandar JIS Jepang di TOSTEM Studio Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/produk/we-70",
+    canonical: "https://tostemlitech.com/produk/we-70/",
   },
   openGraph: {
     title: "TOSTEM WE 70 Series | 26 Tipe Jendela & Pintu",
     description:
       "Pilihan terlengkap jendela dan pintu aluminium TOSTEM untuk hunian sehari-hari: 26 konfigurasi termasuk Folding Door & Airflow Door.",
-    url: "https://tostemlitech.com/produk/we-70",
+    url: "https://tostemlitech.com/produk/we-70/",
     images: [{ url: "/images/series-we70.webp", width: 1200, height: 800 }],
   },
   twitter: {

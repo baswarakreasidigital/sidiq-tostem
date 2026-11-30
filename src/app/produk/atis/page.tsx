@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   description:
     "Eksplorasi 17 tipe TOSTEM ATIS & ATIS PLUS dengan concealed hardware, mullion 40 mm, dan Smart Invisible Insect Screen di TOSTEM Studio Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/produk/atis",
+    canonical: "https://tostemlitech.com/produk/atis/",
   },
   openGraph: {
     title: "TOSTEM ATIS Series | Jendela & Pintu Minimalis",
     description:
       "17 tipe jendela & pintu aluminium TOSTEM ATIS (Low-Rise JIS & High-Rise ASTM 2.000 Pa) dengan concealed hardware dan Smart Insect Screen.",
-    url: "https://tostemlitech.com/produk/atis",
+    url: "https://tostemlitech.com/produk/atis/",
     images: [{ url: "/images/series-atis.webp", width: 1200, height: 800 }],
   },
   twitter: {

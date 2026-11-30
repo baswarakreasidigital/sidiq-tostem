@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     "Eksplorasi 21 tipe TOSTEM GRANTS & GRANTS PLUS: Flat Rail 4,5 m, Corner Sliding tanpa tiang, performa hingga 2.000 Pa. Authorized Dealer Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/produk/grants",
+    canonical: "https://tostemlitech.com/produk/grants/",
   },
   openGraph: {
     title: "TOSTEM GRANTS Series | Pintu & Jendela Panorama",
     description:
       "21 tipe jendela & pintu aluminium flagship TOSTEM GRANTS. Authorized Dealer TOSTEM Indonesia — PT Litech Alglassindo Jaya.",
-    url: "https://tostemlitech.com/produk/grants",
+    url: "https://tostemlitech.com/produk/grants/",
     images: [{ url: "/images/series-grants.webp", width: 1200, height: 800 }],
   },
   twitter: {

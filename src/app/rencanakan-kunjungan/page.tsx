@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { Consultation } from "@/components/StudioInteractive";
 import PhoneLink from "@/components/PhoneLink";
 import WhatsAppLink from "@/components/WhatsAppLink";
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
   description:
     "Ajukan estimasi proyek, download katalog resmi, atau jadwalkan konsultasi langsung bersama tim TOSTEM Studio Alam Sutera (PT Litech Alglassindo Jaya).",
   alternates: {
-    canonical: "https://tostemlitech.com/rencanakan-kunjungan",
+    canonical: "https://tostemlitech.com/rencanakan-kunjungan/",
   },
   openGraph: {
     title: "Rencanakan Kunjungan | TOSTEM Studio Alam Sutera",
     description:
       "Konsultasikan kebutuhan pintu dan jendela aluminium TOSTEM untuk hunian atau proyek Anda di Jabodetabek.",
-    url: "https://tostemlitech.com/rencanakan-kunjungan",
+    url: "https://tostemlitech.com/rencanakan-kunjungan/",
     images: [{ url: "/images/alam-sutera-4.webp", width: 1200, height: 800 }],
   },
   twitter: {
@@ -86,11 +86,12 @@ export default function RencanakanKunjunganPage() {
             <Link href="/#kunjungi">Lokasi</Link>
           </nav>
           <WhatsAppLink
-            className="header-cta"
+            className="header-cta wa-btn-primary"
             ctaLocation="kunjungan_header_cta"
-            message="Halo TOSTEM Studio Alam Sutera, saya ingin merencanakan kunjungan ke showroom dan konsultasi produk TOSTEM. Terima kasih."
+            message="Halo TOSTEM Studio Alam Sutera, saya ingin konsultasi produk TOSTEM dan merencanakan kunjungan ke showroom. Terima kasih."
           >
-            Rencanakan kunjungan <ArrowUpRight size={16} />
+            <MessageCircle size={16} strokeWidth={1.6} />
+            Konsultasi WhatsApp <ArrowUpRight size={16} />
           </WhatsAppLink>
         </div>
       </header>

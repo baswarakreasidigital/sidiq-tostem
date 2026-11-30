@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import ProductExplorer from "@/components/ProductExplorer";
 import PhoneLink from "@/components/PhoneLink";
 import WhatsAppLink from "@/components/WhatsAppLink";
@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   description:
     "Eksplorasi seluruh seri jendela dan pintu aluminium TOSTEM: GRANTS, ATIS, WE 70, VIEW Plus, WE PLUS, WE 40, IN16, dan GIESTA di Studio Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/produk",
+    canonical: "https://tostemlitech.com/produk/",
   },
   openGraph: {
     title: "Produk TOSTEM | Katalog Pintu & Jendela Aluminium",
     description:
       "Kenali detail setiap seri dan warna jendela serta pintu aluminium TOSTEM Indonesia di Studio Alam Sutera.",
-    url: "https://tostemlitech.com/produk",
+    url: "https://tostemlitech.com/produk/",
     images: [{ url: "/images/KV_Grants-02.webp", width: 1200, height: 800 }],
   },
   twitter: {
@@ -65,11 +65,12 @@ export default function ProdukPage() {
             <Link href="/#kunjungi">Lokasi</Link>
           </nav>
           <WhatsAppLink
-            className="header-cta"
+            className="header-cta wa-btn-primary"
             ctaLocation="produk_header_cta"
-            message="Halo TOSTEM Studio Alam Sutera, saya sedang melihat katalog produk TOSTEM dan ingin merencanakan kunjungan ke showroom. Terima kasih."
+            message="Halo TOSTEM Studio Alam Sutera, saya sedang melihat katalog produk TOSTEM dan ingin konsultasi lebih lanjut. Terima kasih."
           >
-            Rencanakan kunjungan <ArrowUpRight size={16} />
+            <MessageCircle size={16} strokeWidth={1.6} />
+            Konsultasi WhatsApp <ArrowUpRight size={16} />
           </WhatsAppLink>
         </div>
       </header>
@@ -87,6 +88,24 @@ export default function ProdukPage() {
                 ruang Anda.
               </p>
             </div>
+            <div className="produk-quick-cta">
+              <div>
+                <p className="eyebrow">KONSULTASI CEPAT VIA WHATSAPP</p>
+                <p className="produk-quick-cta-copy">
+                  Bingung memilih seri yang pas? Kirim gambaran ukuran atau
+                  denah untuk rekomendasi seri &amp; estimasi langsung dari tim
+                  studio.
+                </p>
+              </div>
+              <WhatsAppLink
+                className="button wa-btn-primary"
+                ctaLocation="produk_top_cta"
+                message="Halo TOSTEM Studio Alam Sutera, saya sedang melihat katalog produk dan ingin dibantu pilih seri yang sesuai untuk proyek saya."
+              >
+                <MessageCircle size={16} strokeWidth={1.6} />
+                Konsultasi Pilihan Seri <ArrowUpRight size={16} />
+              </WhatsAppLink>
+            </div>
             <ProductExplorer />
           </div>
         </section>
@@ -100,11 +119,12 @@ export default function ProdukPage() {
               untuk rumah Anda.
             </h2>
             <WhatsAppLink
-              className="button dark"
+              className="button wa-btn-primary"
               ctaLocation="produk_closing_cta"
-              message="Halo TOSTEM Studio Alam Sutera, saya ingin konsultasi pilihan seri & warna pintu/jendela TOSTEM untuk rumah kami. Terima kasih."
+              message="Halo TOSTEM Studio Alam Sutera, saya ingin konsultasi pilihan seri & warna pintu/jendela TOSTEM untuk rumah kami."
             >
-              Mulai percakapan <ArrowUpRight size={18} />
+              <MessageCircle size={18} strokeWidth={1.6} />
+              Konsultasi via WhatsApp <ArrowUpRight size={18} />
             </WhatsAppLink>
           </div>
         </section>
@@ -127,13 +147,13 @@ export default function ProdukPage() {
           </p>
           <nav aria-label="Navigasi footer">
             <Link href="/#studio">Studio</Link>
-            <a href="#produk">Produk</a>
+            <Link href="/produk/">Produk</Link>
             <Link href="/#kunjungi">Lokasi</Link>
             <Link href="/#faq">FAQ</Link>
           </nav>
-          <a className="text-link" href="#produk">
+          <Link className="text-link" href="/produk/">
             Jelajahi produk <ArrowUpRight size={16} />
-          </a>
+          </Link>
         </div>
         <div className="container footer-trust">
           <span>{STUDIO_IDENTITY.dealerBadge}</span>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { Consultation } from "@/components/StudioInteractive";
 import PhoneLink from "@/components/PhoneLink";
 import WhatsAppLink from "@/components/WhatsAppLink";
@@ -20,6 +20,7 @@ interface ProductLandingShellProps {
   heroImage: string;
   heroAlt: string;
   defaultInterest: string;
+  includeProductSchema?: boolean;
   children: ReactNode;
 }
 
@@ -31,6 +32,7 @@ export default function ProductLandingShell({
   heroImage,
   heroAlt,
   defaultInterest,
+  includeProductSchema = true,
   children,
 }: ProductLandingShellProps) {
   const otherPages = DEDICATED_PRODUCT_PAGES.filter(
@@ -39,23 +41,25 @@ export default function ProductLandingShell({
 
   const breadcrumbItems = currentPath.startsWith("/produk/")
     ? [
-        { name: "Beranda", path: "/" },
-        { name: "Produk TOSTEM", path: "/produk" },
-        { name: title, path: currentPath },
-      ]
+      { name: "Beranda", path: "/" },
+      { name: "Produk TOSTEM", path: "/produk" },
+      { name: title, path: currentPath },
+    ]
     : [
-        { name: "Beranda", path: "/" },
-        { name: title, path: currentPath },
-      ];
+      { name: "Beranda", path: "/" },
+      { name: title, path: currentPath },
+    ];
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbItems);
-  const productJsonLd = buildProductJsonLd({
-    name: title,
-    description: subtitle,
-    image: heroImage,
-    path: currentPath,
-    category: defaultInterest,
-  });
+  const productJsonLd = includeProductSchema
+    ? buildProductJsonLd({
+        name: title,
+        description: subtitle,
+        image: heroImage,
+        path: currentPath,
+        category: defaultInterest,
+      })
+    : null;
 
   return (
     <>
@@ -63,10 +67,12 @@ export default function ProductLandingShell({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
-      />
+      {productJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        />
+      )}
       <header className="site-header">
         <div className="container header-inner">
           <Link
@@ -83,18 +89,19 @@ export default function ProductLandingShell({
           </Link>
           <nav className="desktop-nav" aria-label="Navigasi utama">
             <Link href="/#studio">Studio</Link>
-            <Link href="/#produk">Produk</Link>
+            <Link href="/produk/">Produk</Link>
             <Link href="/#portfolio">Portfolio</Link>
             <Link href="/#pengalaman">Pengalaman</Link>
             <Link href="/#kunjungi">Lokasi</Link>
           </nav>
           <WhatsAppLink
-            className="header-cta"
+            className="header-cta wa-btn-primary"
             ctaLocation="product_header_cta"
             productSeries={defaultInterest}
-            message={`Halo TOSTEM Studio Alam Sutera, saya sedang melihat ${title} dan ingin merencanakan kunjungan serta konsultasi produk. Terima kasih.`}
+            message={`Halo TOSTEM Studio Alam Sutera, saya sedang melihat ${title} dan ingin konsultasi produk TOSTEM. Terima kasih.`}
           >
-            Rencanakan kunjungan <ArrowUpRight size={16} />
+            <MessageCircle size={16} strokeWidth={1.6} />
+            Konsultasi WhatsApp <ArrowUpRight size={16} />
           </WhatsAppLink>
         </div>
       </header>
@@ -123,12 +130,13 @@ export default function ProductLandingShell({
               <p className="lp-subtitle">{subtitle}</p>
               <div className="lp-hero-actions">
                 <WhatsAppLink
-                  className="button dark"
+                  className="button wa-btn-primary"
                   ctaLocation="product_hero_cta"
                   productSeries={defaultInterest}
                   message={`Halo TOSTEM Studio Alam Sutera, saya ingin meminta estimasi harga & katalog untuk ${title}. Terima kasih.`}
                 >
-                  Minta Estimasi &amp; Katalog <ArrowUpRight size={18} />
+                  <MessageCircle size={18} strokeWidth={1.6} />
+                  Minta Estimasi &amp; Katalog via WhatsApp <ArrowUpRight size={18} />
                 </WhatsAppLink>
                 <a
                   className="text-link"

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { giestaSimulatorColors } from "@/data/giesta-colors";
 import {
   GIESTA_COLOR_HEX,
@@ -140,7 +140,7 @@ export function GiestaSimulator() {
             ))}
           </div>
           <a
-            className="button dark"
+            className="button dark wa-btn-card"
             href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappText)}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -161,7 +161,8 @@ export function GiestaSimulator() {
               });
             }}
           >
-            <span>Konsultasikan pilihan ini</span>
+            <MessageCircle size={17} strokeWidth={1.6} />
+            <span>Konsultasikan via WhatsApp</span>
             <ArrowUpRight size={17} />
           </a>
           <Link href="/pintu-utama-giesta" className="text-link detail-lp-link">
@@ -409,7 +410,7 @@ export default function ProductExplorer() {
             </fieldset>
 
             <a
-              className="button dark detail-cta"
+              className="button dark detail-cta wa-btn-card"
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappText)}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -434,6 +435,7 @@ export default function ProductExplorer() {
                 });
               }}
             >
+              <MessageCircle size={17} strokeWidth={1.6} />
               <span>
                 Konsultasikan {activeSeries.name}
                 {activeSeries.name === "GIESTA" ? ` ${giestaModel}` : ""} ·{" "}

@@ -85,17 +85,18 @@ export function Navigation() {
         </Link>
         <nav className="desktop-nav" aria-label="Navigasi utama">
           <a href="#studio">Studio</a>
-          <a href="#produk">Produk</a>
+          <Link href="/produk/">Produk</Link>
           <a href="#portfolio">Portfolio</a>
           <a href="#pengalaman">Pengalaman</a>
           <a href="#kunjungi">Lokasi</a>
         </nav>
         <WhatsAppLink
-          className="header-cta"
+          className="header-cta wa-btn-primary"
           ctaLocation="header_cta"
-          message="Halo TOSTEM Studio Alam Sutera, saya ingin merencanakan kunjungan ke showroom dan konsultasi produk TOSTEM. Terima kasih."
+          message="Halo TOSTEM Studio Alam Sutera, saya ingin konsultasi produk TOSTEM dan merencanakan kunjungan ke showroom. Terima kasih."
         >
-          Rencanakan kunjungan <ArrowUpRight size={16} />
+          <MessageCircle size={16} strokeWidth={1.6} />
+          Konsultasi WhatsApp <ArrowUpRight size={16} />
         </WhatsAppLink>
         <button
           ref={toggleRef}
@@ -117,7 +118,7 @@ export function Navigation() {
           {(
             [
               ["Studio", "#studio"],
-              ["Produk", "#produk"],
+              ["Produk", "/produk/"],
               ["Portfolio", "#portfolio"],
               ["Pengalaman studio", "#pengalaman"],
               ["Lokasi & kunjungan", "#kunjungi"],
@@ -130,12 +131,13 @@ export function Navigation() {
             </a>
           ))}
           <WhatsAppLink
-            className="mobile-menu-cta"
+            className="mobile-menu-cta wa-btn-primary"
             ctaLocation="mobile_menu_cta"
-            message="Halo TOSTEM Studio Alam Sutera, saya ingin merencanakan kunjungan ke showroom dan konsultasi produk TOSTEM. Terima kasih."
+            message="Halo TOSTEM Studio Alam Sutera, saya ingin konsultasi produk TOSTEM dan merencanakan kunjungan ke showroom. Terima kasih."
             onAfterClick={() => setMenuOpen(false)}
           >
-            Rencanakan kunjungan <ArrowUpRight size={18} />
+            <MessageCircle size={18} strokeWidth={1.6} />
+            Konsultasi via WhatsApp <ArrowUpRight size={18} />
           </WhatsAppLink>
         </nav>
       )}
@@ -298,7 +300,7 @@ export function Consultation({
     ? `Pilihan produk yang diminati: ${selectedProduct}`
     : `Tertarik pada: ${interest}`;
   const refSuffix = refCode ? ` [Ref: ${refCode}]` : "";
-  const whatsappText = `Halo TOSTEM Studio Alam Sutera, saya ingin merencanakan kunjungan ke TOSTEM Studio Alam Sutera. Kebutuhan proyek: ${projectNeed}. ${productSegment}. Mohon informasi jam operasional dan ketersediaan display. Terima kasih.${refSuffix}`;
+  const whatsappText = `Halo TOSTEM Studio Alam Sutera, saya ingin konsultasi produk TOSTEM. Kebutuhan proyek: ${projectNeed}. ${productSegment}. Mohon dibantu rekomendasi seri & estimasinya.${refSuffix}`;
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappText)}`;
 
   const submittedWhatsappText = `Halo TOSTEM Studio Alam Sutera, saya ${fullName.trim()} (${phone.trim()}) baru mengisi formulir ${leadType === "katalog" ? "Download Katalog TOSTEM" : "Permintaan Estimasi Proyek"} untuk area ${projectCity}. Kebutuhan: ${projectNeed}. ${productSegment}.${floorplanName ? ` Saya juga menyiapkan file denah (${floorplanName}).` : ""} Mohon dibantu tindak lanjut.${submittedRef ? ` [Ref: ${submittedRef}]` : ""}`;
@@ -348,6 +350,11 @@ export function Consultation({
       } catch {
         // Tetap lanjutkan agar konversi & fallback WA tidak terhambat
       }
+    } else {
+      // Fallback langsung ke WhatsApp agar data formulir tetap terkirim ke tim sales
+      const fallbackMessage = `Halo TOSTEM Studio Alam Sutera, saya ${trimmedName} (${trimmedPhone}) baru mengisi formulir ${leadType === "katalog" ? "Download Katalog TOSTEM" : "Permintaan Estimasi Proyek"} untuk area ${projectCity}. Kebutuhan: ${projectNeed}. ${productSegment}.${floorplanName ? ` Saya juga menyiapkan file denah (${floorplanName}).` : ""} Mohon dibantu tindak lanjut. [Ref: ${activeRef}]`;
+      const fallbackUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fallbackMessage)}`;
+      window.open(fallbackUrl, "_blank", "noopener,noreferrer");
     }
 
     pushDataLayerEvent("lead_form_submit", {
@@ -425,7 +432,7 @@ export function Consultation({
               </p>
               <div className="lead-success-actions">
                 <a
-                  className="button dark consult-button"
+                  className="button wa-btn-primary consult-button"
                   href={submittedWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -656,15 +663,15 @@ export function Consultation({
               <option>Masih ingin eksplorasi</option>
             </select>
             <p className="selected-product">
-              Terhubung dengan kontak resmi TOSTEM Studio Alam Sutera (
-              {STUDIO_IDENTITY.phoneDisplay}) untuk konfirmasi jadwal kunjungan
-              dan display studio.
+              Terhubung langsung dengan tim resmi TOSTEM Studio Alam Sutera (
+              {STUDIO_IDENTITY.phoneDisplay}) untuk konsultasi spesifikasi,
+              estimasi, dan jadwal kunjungan.
             </p>
             <div
               style={{ display: "flex", flexDirection: "column", gap: "12px" }}
             >
               <a
-                className="button dark consult-button"
+                className="button wa-btn-primary consult-button"
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"

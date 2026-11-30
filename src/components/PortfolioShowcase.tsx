@@ -119,7 +119,7 @@ export default function PortfolioShowcase() {
           </p>
         </div>
         <a
-          className="button dark"
+          className="button dark wa-btn-card"
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"

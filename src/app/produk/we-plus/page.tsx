@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   description:
     "Eksplorasi 14 tipe TOSTEM WE PLUS untuk bangunan bertingkat: teruji ASTM 1.600 Pa, tinggi bukaan hingga 3 meter, di TOSTEM Studio Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/produk/we-plus",
+    canonical: "https://tostemlitech.com/produk/we-plus/",
   },
   openGraph: {
     title: "TOSTEM WE PLUS | Jendela & Pintu High-Rise ASTM",
     description:
       "Sistem jendela dan pintu aluminium berstandar ASTM untuk bangunan bertingkat tinggi: ketahanan angin 1.600 Pa, kedap air 240 Pa, tinggi bukaan hingga 3 meter.",
-    url: "https://tostemlitech.com/produk/we-plus",
+    url: "https://tostemlitech.com/produk/we-plus/",
     images: [{ url: "/images/series-weplus.webp", width: 1400, height: 974 }],
   },
   twitter: {

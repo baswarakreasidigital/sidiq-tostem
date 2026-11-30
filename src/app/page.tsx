@@ -7,6 +7,7 @@ import {
   Droplets,
   Layers,
   MapPin,
+  MessageCircle,
   MoveHorizontal,
   ScanLine,
   ShieldCheck,
@@ -183,16 +184,20 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <WhatsAppLink
-                className="button light"
+                className="button wa-btn-primary"
                 ctaLocation="home_hero_cta"
-                message="Halo TOSTEM Studio Alam Sutera, saya ingin konsultasi pintu & jendela aluminium serta merencanakan kunjungan ke showroom. Terima kasih."
+                message="Halo TOSTEM Studio Alam Sutera, saya ingin konsultasi pintu & jendela aluminium serta estimasi untuk proyek saya."
               >
-                Rencanakan kunjungan <ArrowUpRight size={18} />
+                <MessageCircle size={18} strokeWidth={1.6} />
+                Konsultasi via WhatsApp <ArrowUpRight size={18} />
               </WhatsAppLink>
               <a className="text-link light-link" href="#produk">
                 Jelajahi produk <ArrowRight size={18} />
               </a>
             </div>
+            <p className="hero-trust-note">
+              Gratis konsultasi ukuran &amp; estimasi · Garansi resmi 5 tahun · Area Jabodetabek
+            </p>
           </div>
           <div className="hero-bottom hero-bottom-container container">
             <span>DESAIN JEPANG. UNTUK KEHIDUPAN ANDA.</span>
@@ -388,11 +393,12 @@ export default function Home() {
                   Petunjuk arah &amp; Ulasan Google <ArrowUpRight size={18} />
                 </a>
                 <WhatsAppLink
-                  className="text-link"
+                  className="button wa-btn-primary"
                   ctaLocation="home_visit_cta"
-                  message="Halo TOSTEM Studio Alam Sutera, saya ingin menanyakan jadwal kunjungan ke showroom Alam Sutera. Terima kasih."
+                  message="Halo TOSTEM Studio Alam Sutera, saya ingin menanyakan jadwal kunjungan ke showroom Alam Sutera."
                 >
-                  Tanyakan kunjungan <ArrowRight size={18} />
+                  <MessageCircle size={17} strokeWidth={1.6} />
+                  Tanyakan via WhatsApp <ArrowUpRight size={17} />
                 </WhatsAppLink>
               </div>
               <MapPreview />
@@ -431,11 +437,12 @@ export default function Home() {
               untuk rumah Anda.
             </h2>
             <WhatsAppLink
-              className="button dark"
+              className="button wa-btn-primary"
               ctaLocation="home_closing_cta"
-              message="Halo TOSTEM Studio Alam Sutera, saya ingin mulai konsultasi kebutuhan pintu & jendela untuk rumah kami. Terima kasih."
+              message="Halo TOSTEM Studio Alam Sutera, saya ingin mulai konsultasi kebutuhan pintu & jendela untuk rumah kami."
             >
-              Mulai percakapan <ArrowUpRight size={18} />
+              <MessageCircle size={18} strokeWidth={1.6} />
+              Konsultasi via WhatsApp <ArrowUpRight size={18} />
             </WhatsAppLink>
           </div>
         </section>
@@ -458,13 +465,13 @@ export default function Home() {
           </p>
           <nav aria-label="Navigasi footer">
             <a href="#studio">Studio</a>
-            <a href="#produk">Produk</a>
+            <Link href="/produk/">Produk</Link>
             <a href="#kunjungi">Lokasi</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <a className="text-link" href="#produk">
+          <Link className="text-link" href="/produk/">
             Jelajahi produk <ArrowUpRight size={16} />
-          </a>
+          </Link>
         </div>
         <div className="container footer-trust">
           <span>{STUDIO_IDENTITY.dealerBadge}</span>
