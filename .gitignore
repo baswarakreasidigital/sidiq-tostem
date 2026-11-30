@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local audit report (do not push to GitHub)
+AUDIT-ADS-GA4-WEBSITE.md
