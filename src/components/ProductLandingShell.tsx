@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import { Consultation } from "@/components/StudioInteractive";
 import PhoneLink from "@/components/PhoneLink";
+import ProductMegaMenu from "@/components/ProductMegaMenu";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import {
   DEDICATED_PRODUCT_PAGES,
@@ -89,7 +90,7 @@ export default function ProductLandingShell({
           </Link>
           <nav className="desktop-nav" aria-label="Navigasi utama">
             <Link href="/#studio">Studio</Link>
-            <Link href="/produk/">Produk</Link>
+            <ProductMegaMenu />
             <Link href="/#portfolio">Portfolio</Link>
             <Link href="/#pengalaman">Pengalaman</Link>
             <Link href="/#kunjungi">Lokasi</Link>
@@ -210,6 +211,9 @@ export default function ProductLandingShell({
         </div>
         <div className="container footer-bottom">
           <span>© TOSTEM Studio Alam Sutera · PT Litech Alglassindo Jaya</span>
+          <Link href="/perbandingan-jendela-kedap-suara/">
+            Perbandingan Jendela Kedap Suara
+          </Link>
           <Link href={STUDIO_IDENTITY.privacyPath}>Kebijakan Privasi</Link>
           <a href="#top">Kembali ke atas ↑</a>
         </div>

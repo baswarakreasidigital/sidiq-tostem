@@ -492,11 +492,9 @@ export default function Home() {
         </div>
         <div className="container footer-bottom">
           <span>© TOSTEM Studio Alam Sutera · PT Litech Alglassindo Jaya</span>
-          <Link href="/produk">Semua Produk</Link>
-          <Link href="/rencanakan-kunjungan">Rencanakan Kunjungan</Link>
-          <Link href="/produk/grants">GRANTS Series</Link>
-          <Link href="/jendela-kedap-suara">Jendela Kedap Suara</Link>
-          <Link href="/pintu-utama-giesta">Pintu GIESTA</Link>
+          <Link href="/perbandingan-jendela-kedap-suara/">
+            Perbandingan Jendela Kedap Suara
+          </Link>
           <Link href={STUDIO_IDENTITY.privacyPath}>Kebijakan Privasi</Link>
           <a href="#utama">Kembali ke atas ↑</a>
         </div>

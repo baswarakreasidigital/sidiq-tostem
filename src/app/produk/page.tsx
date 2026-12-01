@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import ProductExplorer from "@/components/ProductExplorer";
 import PhoneLink from "@/components/PhoneLink";
+import ProductMegaMenu from "@/components/ProductMegaMenu";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { STUDIO_IDENTITY } from "@/data/studio-info";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
@@ -59,7 +60,7 @@ export default function ProdukPage() {
           </Link>
           <nav className="desktop-nav" aria-label="Navigasi utama">
             <Link href="/#studio">Studio</Link>
-            <Link href="/produk">Produk</Link>
+            <ProductMegaMenu />
             <Link href="/#portfolio">Portfolio</Link>
             <Link href="/#pengalaman">Pengalaman</Link>
             <Link href="/#kunjungi">Lokasi</Link>
@@ -96,6 +97,16 @@ export default function ProdukPage() {
                   denah untuk rekomendasi seri &amp; estimasi langsung dari tim
                   studio.
                 </p>
+                <Link
+                  href="/perbandingan-jendela-kedap-suara/"
+                  className="text-link"
+                  style={{ marginTop: "10px", display: "inline-flex" }}
+                >
+                  <span>
+                    Bandingkan seri jendela kedap suara (ATIS · VIEW Plus · WE 70)
+                  </span>
+                  <ArrowRight size={15} />
+                </Link>
               </div>
               <WhatsAppLink
                 className="button wa-btn-primary"
@@ -174,6 +185,9 @@ export default function ProdukPage() {
         </div>
         <div className="container footer-bottom">
           <span>© TOSTEM Studio Alam Sutera · PT Litech Alglassindo Jaya</span>
+          <Link href="/perbandingan-jendela-kedap-suara/">
+            Perbandingan Jendela Kedap Suara
+          </Link>
           <Link href={STUDIO_IDENTITY.privacyPath}>Kebijakan Privasi</Link>
           <a href="#utama">Kembali ke atas ↑</a>
         </div>

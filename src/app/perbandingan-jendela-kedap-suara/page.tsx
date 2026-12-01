@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   description:
     "Bandingkan jendela aluminium Jepang kedap suara & anti bocor TOSTEM: ATIS, VIEW Plus (kaca ganda 28 mm), dan WE 70 di Studio Alam Sutera.",
   alternates: {
-    canonical: "https://tostemlitech.com/jendela-kedap-suara/",
+    canonical: "https://tostemlitech.com/perbandingan-jendela-kedap-suara/",
   },
   openGraph: {
     title: "Jendela Aluminium Kedap Suara & Anti Bocor TOSTEM",
     description:
       "Bandingkan spesifikasi teknis ATIS, VIEW Plus, dan WE 70. Authorized Dealer TOSTEM Indonesia — PT Litech Alglassindo Jaya.",
-    url: "https://tostemlitech.com/jendela-kedap-suara/",
+    url: "https://tostemlitech.com/perbandingan-jendela-kedap-suara/",
     images: [{ url: "/images/series-atis.webp", width: 1200, height: 800 }],
   },
   twitter: {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 export default function JendelaKedapSuaraPage() {
   return (
     <ProductLandingShell
-      currentPath="/jendela-kedap-suara"
+      currentPath="/perbandingan-jendela-kedap-suara"
       eyebrow="JENDELA ALUMINIUM JEPANG · ATIS · VIEW PLUS · WE 70"
       title="Jendela Aluminium Kedap Suara & Anti Bocor untuk Hunian Tropis."
       subtitle="Kurangi kebisingan jalan raya dan lindungi interior dari rembesan hujan deras melalui sistem pre-engineered TOSTEM dengan kerapatan udara hingga A-4 dan pilihan kaca ganda."

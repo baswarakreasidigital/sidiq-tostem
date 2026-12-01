@@ -63,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${BASE_URL}/images/alam-sutera-4.webp`],
     },
     {
-      url: toCanonicalUrl("/jendela-kedap-suara"),
+      url: toCanonicalUrl("/perbandingan-jendela-kedap-suara"),
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,

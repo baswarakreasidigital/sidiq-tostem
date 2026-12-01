@@ -24,6 +24,7 @@ import {
   useRefCode,
 } from "@/lib/tracking";
 import WhatsAppLink from "@/components/WhatsAppLink";
+import ProductMegaMenu from "@/components/ProductMegaMenu";
 
 const GALLERY_ITEMS = [
   {
@@ -85,7 +86,7 @@ export function Navigation() {
         </Link>
         <nav className="desktop-nav" aria-label="Navigasi utama">
           <a href="#studio">Studio</a>
-          <Link href="/produk/">Produk</Link>
+          <ProductMegaMenu />
           <a href="#portfolio">Portfolio</a>
           <a href="#pengalaman">Pengalaman</a>
           <a href="#kunjungi">Lokasi</a>

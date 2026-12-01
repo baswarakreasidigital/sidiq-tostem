@@ -270,14 +270,14 @@ export const DEDICATED_PRODUCT_PAGES = [
       "Pintu & jendela panorama flagship (GRANTS & GRANTS PLUS) dengan opsi flat rail 4,5 m dan corner sliding.",
   },
   {
-    href: "/jendela-kedap-suara",
+    href: "/perbandingan-jendela-kedap-suara",
     eyebrow: "SOLUSI BISING & HUJAN TROPIS",
-    title: "Jendela Kedap Suara (ATIS · VIEW Plus · WE 70)",
+    title: "Perbandingan Jendela Kedap Suara (ATIS · VIEW Plus · WE 70)",
     description:
       "Perbandingan sistem jendela aluminium Jepang tahan angin hingga 1.600 Pa dan opsi kaca ganda.",
   },
   {
-    href: "/pintu-utama-giesta",
+    href: "/produk/GIESTA",
     eyebrow: "PINTU MASUK · SIMULASI WARNA",
     title: "Pintu Utama GIESTA",
     description:

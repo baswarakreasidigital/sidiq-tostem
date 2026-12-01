@@ -150,7 +150,7 @@ export const PRODUCT_SERIES: ProductSeries[] = [
   {
     name: "GIESTA",
     slug: "giesta",
-    landingHref: "/pintu-utama-giesta",
+    landingHref: "/produk/GIESTA",
     category: 2,
     image: "series-giesta.webp",
     tag: "Kesan pertama yang berkarakter.",

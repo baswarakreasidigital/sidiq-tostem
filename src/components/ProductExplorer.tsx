@@ -165,7 +165,7 @@ export function GiestaSimulator() {
             <span>Konsultasikan via WhatsApp</span>
             <ArrowUpRight size={17} />
           </a>
-          <Link href="/pintu-utama-giesta" className="text-link detail-lp-link">
+          <Link href="/produk/GIESTA/" className="text-link detail-lp-link">
             <span>Buka halaman lengkap Pintu Utama GIESTA</span>
             <ArrowRight size={16} />
           </Link>
@@ -450,6 +450,19 @@ export default function ProductExplorer() {
               <span>Lihat halaman lengkap {activeSeries.name}</span>
               <ArrowRight size={16} />
             </Link>
+            {["ATIS", "VIEW / VIEW Plus", "WE 70"].includes(
+              activeSeries.name
+            ) && (
+              <Link
+                href="/perbandingan-jendela-kedap-suara/"
+                className="text-link detail-lp-link"
+              >
+                <span>
+                  Bandingkan 3 seri kedap suara (ATIS · VIEW Plus · WE 70)
+                </span>
+                <ArrowRight size={16} />
+              </Link>
+            )}
           </div>
         </div>
       )}

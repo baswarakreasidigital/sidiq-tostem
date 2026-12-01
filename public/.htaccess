@@ -14,6 +14,10 @@ Options -Indexes
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteRule ^(.*)$ https://tostemlitech.com/$1 [R=301,L]
 
+  # 2b. Redirect legacy GIESTA & Jendela Kedap Suara routes (301)
+  RewriteRule ^pintu-utama-giesta/?$ https://tostemlitech.com/produk/GIESTA/ [R=301,L]
+  RewriteRule ^jendela-kedap-suara/?$ https://tostemlitech.com/perbandingan-jendela-kedap-suara/ [R=301,L]
+
   # 3. Redirect directory routes without trailing slash to trailing slash (301)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !/$
