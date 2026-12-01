@@ -1334,7 +1334,25 @@ footer {
   align-items:center;
   min-height:44px;
   font-size:12px;
-  display:flex
+  display:flex;
+  position:relative;
+  transition:color .2s ease
+}
+
+.footer-top nav>a:after {
+  content:"";
+  background:var(--ink);
+  width:0;
+  height:1px;
+  transition:width .25s ease;
+  position:absolute;
+  left:0;
+  bottom:8px
+}
+
+.footer-top nav>a:hover:after,
+.footer-top nav>a:focus-visible:after {
+  width:100%
 }
 
 .footer-top .text-link {
@@ -1353,6 +1371,19 @@ footer {
   line-height:1.6
 }
 
+.footer-trust a {
+  text-decoration:underline;
+  text-decoration-color:transparent;
+  text-underline-offset:3px;
+  transition:color .2s ease,text-decoration-color .2s ease
+}
+
+.footer-trust a:hover,
+.footer-trust a:focus-visible {
+  color:#168a44;
+  text-decoration-color:#168a44
+}
+
 .footer-bottom {
   border-top:1px solid var(--line);
   color:#65705d;
@@ -1368,7 +1399,30 @@ footer {
 .footer-bottom a {
   align-items:center;
   min-height:35px;
-  display:flex
+  display:flex;
+  position:relative;
+  transition:color .2s ease
+}
+
+.footer-bottom a:after {
+  content:"";
+  background:var(--ink);
+  width:0;
+  height:1px;
+  transition:width .25s ease;
+  position:absolute;
+  left:0;
+  bottom:4px
+}
+
+.footer-bottom a:hover,
+.footer-bottom a:focus-visible {
+  color:var(--ink)
+}
+
+.footer-bottom a:hover:after,
+.footer-bottom a:focus-visible:after {
+  width:100%
 }
 
 .mobile-dock {
