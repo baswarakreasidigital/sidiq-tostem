@@ -5123,3 +5123,56 @@ h1,h2,h3,h4,h5,h6,.hero h1,.address h3,.faqs summary,.series-list strong {
   color: var(--muted);
   line-height: 1.35;
 }
+
+/* Unified Portfolio Rich Card Metadata */
+.portfolio-head-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 440px;
+}
+
+.portfolio-status-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(29, 29, 27, 0.78);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+.portfolio-status-pill.is-done {
+  background: rgba(22, 138, 68, 0.9);
+}
+
+.portfolio-photo-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.portfolio-photo-location {
+  margin: 0 0 6px !important;
+  font-size: 10px !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.portfolio-photo-spec {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: 0.78;
+}

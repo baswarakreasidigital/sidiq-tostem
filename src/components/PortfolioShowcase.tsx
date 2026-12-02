@@ -11,26 +11,23 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
-import { PORTFOLIO_PROJECTS } from "@/data/portfolio";
+import {
+  ALL_PORTFOLIO_PHOTOS,
+  ALL_PORTFOLIO_VIDEOS,
+  PORTFOLIO_FILTER_TABS,
+} from "@/data/portfolio";
 import { WHATSAPP_NUMBER } from "@/data/products";
 import { pushDataLayerEvent, useRefCode } from "@/lib/tracking";
 
 export default function PortfolioShowcase() {
-  const [activeProjectId, setActiveProjectId] = useState<string>(
-    PORTFOLIO_PROJECTS[0].id
-  );
   const [activeTab, setActiveTab] = useState<string>("all");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const refCode = useRefCode();
 
-  const project =
-    PORTFOLIO_PROJECTS.find((p) => p.id === activeProjectId) ??
-    PORTFOLIO_PROJECTS[0];
-
   const filteredPhotos =
     activeTab === "all"
-      ? project.photos
-      : project.photos.filter((photo) => photo.category === activeTab);
+      ? ALL_PORTFOLIO_PHOTOS
+      : ALL_PORTFOLIO_PHOTOS.filter((photo) => photo.category === activeTab);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -62,7 +59,8 @@ export default function PortfolioShowcase() {
     };
   }, [lightboxIdx, filteredPhotos.length]);
 
-  const baseMessage = `Halo TOSTEM Studio Alam Sutera, saya melihat portfolio ${project.title} dan ingin konsultasi kebutuhan jendela/pintu aluminium untuk proyek kami. Terima kasih.`;
+  const baseMessage =
+    "Halo TOSTEM Studio Alam Sutera, saya melihat portfolio proyek TOSTEM dan ingin konsultasi kebutuhan jendela/pintu aluminium untuk proyek kami.";
   const whatsappMessage = refCode
     ? `${baseMessage} [Ref: ${refCode}]`
     : baseMessage;
@@ -82,90 +80,58 @@ export default function PortfolioShowcase() {
             <span className="muted">hunian klien kami.</span>
           </h2>
         </div>
-        <div
-          className="portfolio-project-switcher"
-          role="tablist"
-          aria-label="Pilih proyek portfolio TOSTEM"
-        >
-          {PORTFOLIO_PROJECTS.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={project.id === item.id}
-              onClick={() => {
-                setActiveProjectId(item.id);
-                setActiveTab("all");
-                setLightboxIdx(null);
-              }}
-            >
-              <span className="portfolio-project-index">0{idx + 1}</span>
-              <span className="portfolio-project-copy">
-                <strong>{item.tabTitle}</strong>
-                <small>{item.tabMeta}</small>
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="portfolio-project-header">
-        <div>
-          <p className="eyebrow">{project.eyebrow}</p>
-          <h3>{project.title}</h3>
-          <p className="portfolio-project-desc">
-            {project.subtitle}
-            {project.note ? ` (${project.note})` : ""}
+        <div className="portfolio-head-right">
+          <p className="section-description">
+            Dokumentasi proyek selesai dan progres instalasi lapangan di
+            Jakarta, Semarang, serta berbagai hunian modern.
           </p>
+          <a
+            className="button wa-btn-primary"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              pushDataLayerEvent("whatsapp_click", {
+                cta_location: "portfolio_unified",
+                product_series: "Portfolio Proyek Nyata",
+                conversion_tier: "secondary",
+              })
+            }
+          >
+            <MessageCircle size={17} strokeWidth={1.6} />
+            <span>Konsultasi Proyek Serupa</span>
+            <ArrowUpRight size={17} />
+          </a>
         </div>
-        <a
-          className="button dark wa-btn-card"
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() =>
-            pushDataLayerEvent("whatsapp_click", {
-              cta_location: `portfolio_${project.id}`,
-              product_series: `Portfolio ${project.title}`,
-              conversion_tier: "secondary",
-            })
-          }
-        >
-          <MessageCircle size={17} strokeWidth={1.5} />
-          <span>Konsultasi Proyek Serupa</span>
-          <ArrowUpRight size={17} />
-        </a>
-      </div>
-
-      <div className="portfolio-specs">
-        {project.specs.map((spec) => (
-          <div key={spec.label} className="portfolio-spec-item">
-            <span>{spec.label}</span>
-            <strong>{spec.value}</strong>
-          </div>
-        ))}
       </div>
 
       <div
         className="portfolio-tabs"
         role="tablist"
-        aria-label={`Filter foto portfolio ${project.title}`}
+        aria-label="Filter area portfolio proyek TOSTEM"
       >
-        {project.tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab.id}
-            onClick={() => {
-              setActiveTab(tab.id);
-              setLightboxIdx(null);
-            }}
-          >
-            <span>{tab.label}</span>
-            <small>{tab.count}</small>
-          </button>
-        ))}
+        {PORTFOLIO_FILTER_TABS.map((tab) => {
+          const count =
+            tab.id === "all"
+              ? ALL_PORTFOLIO_PHOTOS.length
+              : ALL_PORTFOLIO_PHOTOS.filter((p) => p.category === tab.id)
+                  .length;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              onClick={() => {
+                setActiveTab(tab.id);
+                setLightboxIdx(null);
+              }}
+            >
+              <span>{tab.label}</span>
+              <small>{count}</small>
+            </button>
+          );
+        })}
       </div>
 
       <div className="portfolio-photo-grid">
@@ -186,19 +152,30 @@ export default function PortfolioShowcase() {
                 loading="lazy"
                 decoding="async"
               />
+              <span
+                className={`portfolio-status-pill${
+                  photo.status === "Proyek Selesai" ? " is-done" : ""
+                }`}
+              >
+                {photo.status}
+              </span>
               <span className="portfolio-zoom-badge" aria-hidden="true">
                 <Maximize2 size={14} />
               </span>
             </button>
             <div className="portfolio-photo-meta">
+              <p className="portfolio-photo-location">
+                {photo.location} · {photo.typology}
+              </p>
               <h4>{photo.title}</h4>
               <p>{photo.caption}</p>
+              <div className="portfolio-photo-spec">{photo.specHighlight}</div>
             </div>
           </article>
         ))}
       </div>
 
-      {project.videos.length > 0 && (
+      {ALL_PORTFOLIO_VIDEOS.length > 0 && (
         <div className="portfolio-videos-block">
           <div className="portfolio-videos-head">
             <div>
@@ -209,12 +186,12 @@ export default function PortfolioShowcase() {
                 />
                 VIDEO TOUR PROYEK
               </p>
-              <h3>Video Dokumentasi {project.title}</h3>
+              <h3>Video Dokumentasi Kelapa Gading House</h3>
             </div>
           </div>
 
           <div className="portfolio-video-grid">
-            {project.videos.map((video) => (
+            {ALL_PORTFOLIO_VIDEOS.map((video) => (
               <figure key={video.id} className="portfolio-video-card">
                 <video
                   controls
@@ -267,6 +244,9 @@ export default function PortfolioShowcase() {
               </div>
               <div className="portfolio-lightbox-bar">
                 <div>
+                  <p className="portfolio-photo-location" style={{ color: "rgba(255,255,255,0.68)", marginBottom: 4 }}>
+                    {activeLightboxPhoto.location} · {activeLightboxPhoto.typology} · {activeLightboxPhoto.status}
+                  </p>
                   <strong>{activeLightboxPhoto.title}</strong>
                   <p>{activeLightboxPhoto.caption}</p>
                 </div>
