@@ -3889,12 +3889,24 @@ h1,h2,h3,h4,h5,h6,.hero h1,.address h3,.faqs summary,.series-list strong {
 }
 
 
+.detail-lp-links {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 .detail-lp-link {
   margin-top: 12px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
+}
+
+.detail-lp-links .detail-lp-link {
+  margin-top: 0;
 }
 
 

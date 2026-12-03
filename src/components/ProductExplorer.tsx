@@ -443,26 +443,28 @@ export default function ProductExplorer() {
               </span>
               <ArrowUpRight size={17} />
             </a>
-            <Link
-              href={activeSeries.landingHref}
-              className="text-link detail-lp-link"
-            >
-              <span>Lihat halaman lengkap {activeSeries.name}</span>
-              <ArrowRight size={16} />
-            </Link>
-            {["ATIS", "VIEW / VIEW Plus", "WE 70"].includes(
-              activeSeries.name
-            ) && (
+            <div className="detail-lp-links">
               <Link
-                href="/perbandingan-jendela-kedap-suara/"
+                href={activeSeries.landingHref}
                 className="text-link detail-lp-link"
               >
-                <span>
-                  Bandingkan 3 seri kedap suara (ATIS · VIEW Plus · WE 70)
-                </span>
+                <span>Lihat halaman lengkap {activeSeries.name}</span>
                 <ArrowRight size={16} />
               </Link>
-            )}
+              {["ATIS", "VIEW / VIEW Plus", "WE 70"].includes(
+                activeSeries.name
+              ) && (
+                <Link
+                  href="/perbandingan-jendela-kedap-suara/"
+                  className="text-link detail-lp-link"
+                >
+                  <span>
+                    Bandingkan 3 seri kedap suara (ATIS · VIEW Plus · WE 70)
+                  </span>
+                  <ArrowRight size={16} />
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       )}
